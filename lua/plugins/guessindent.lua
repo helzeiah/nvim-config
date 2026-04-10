@@ -4,5 +4,4 @@ return {
     config = function()
     end
   }
-
 }

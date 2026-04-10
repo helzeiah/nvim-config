@@ -32,7 +32,8 @@ return {
       vim.lsp.config("clangd", { capabilities = caps })
       vim.lsp.config("pyright", { capabilities = caps })
       vim.lsp.config("ts_ls", { capabilities = caps })
-      vim.lsp.enable({ 'lua_ls', 'clangd', 'pyright', 'ts_ls' })
+      vim.lsp.config("lemminx", { capabilities = caps })
+      vim.lsp.enable({ 'lua_ls', 'clangd', 'pyright', 'ts_ls', 'lemminx' })
       vim.diagnostic.config({
         severity_sort = true,
         float = { border = "rounded", source = "if_many" },
@@ -71,18 +72,6 @@ return {
           map("gO", tb.lsp_document_symbols, "Open Document Symbols")
           map("gW", tb.lsp_dynamic_workspace_symbols, "Open Workspace Symbols")
           map("grt", tb.lsp_type_definitions, "[G]oto [T]ype Definition")
-
-          -- format on save (your behavior, but de-duped)
-          if not client:supports_method("textDocument/willSaveWaitUntil", event.buf)
-              and client:supports_method("textDocument/formatting", event.buf) then
-            vim.api.nvim_create_autocmd("BufWritePre", {
-              group = group,
-              buffer = event.buf,
-              callback = function()
-                vim.lsp.buf.format({ bufnr = event.buf, id = client.id, timeout_ms = 1000 })
-              end,
-            })
-          end
 
           -- document highlight (kickstart)
           if client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
